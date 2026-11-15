@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCreateCar } from '../features/cars/api';
-import { carFormSchema, CarFormValues } from '../features/cars/types'; // Импортируем общую схему и тип
+import { carFormSchema, CarFormValues } from '../features/cars/types'; 
 
 export const Route = createFileRoute('/cars/new')({
   component: CreateCarPage,
@@ -11,16 +11,32 @@ export const Route = createFileRoute('/cars/new')({
 function CreateCarPage() {
   const createCarMutation = useCreateCar();
 
-  const {
+const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<CarFormValues>({
+  } = useForm({
     resolver: zodResolver(carFormSchema),
+    defaultValues: {
+      brandId: 6,
+      model: '',
+      year: 2023,
+      price: 0,
+      vin: '',
+      status: 'available',
+    },
   });
 
-  const onSubmit = (data: CarFormValues) => {
-    createCarMutation.mutate(data);
+  const onSubmit = (data: any) => {
+    console.log("Дані з форми перед відправкою:", data); 
+    createCarMutation.mutate(data, {
+      onSuccess: () => {
+        console.log("Машина успішно створена!");
+      },
+      onError: (error) => {
+        console.error("Помилка при створенні:", error); //
+      }
+    });
   };
 
   return (
@@ -28,16 +44,17 @@ function CreateCarPage() {
       <h1 className="text-2xl font-bold mb-4">Add New Car</h1>
       
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div>
-          <label htmlFor="brand" className="block font-medium mb-1">Brand</label>
-          <input
-            id="brand"
-            {...register('brand')}
-            placeholder="e.g. Toyota"
-            className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-          {errors.brand && <p className="text-red-500 text-sm mt-1">{errors.brand.message}</p>}
-        </div>
+       <div>
+  <label htmlFor="brandId" className="block font-medium mb-1">Brand ID (4 - Mercedes, 6 - Toyota)</label>
+  <input
+    id="brandId"
+    type="number"
+    {...register('brandId', { valueAsNumber: true })}
+    placeholder="6"
+    className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+  />
+  {errors.brandId && <p className="text-red-500 text-sm mt-1">{errors.brandId.message}</p>}
+</div>
 
         <div>
           <label htmlFor="model" className="block font-medium mb-1">Model</label>
@@ -55,20 +72,20 @@ function CreateCarPage() {
           <input
             id="year"
             type="number"
-            {...register('year')}
+            {...register('year', { valueAsNumber: true })} 
             placeholder="2023"
             className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
           {errors.year && <p className="text-red-500 text-sm mt-1">{errors.year.message}</p>}
         </div>
 
-        <div>
+       <div>
           <label htmlFor="price" className="block font-medium mb-1">Price ($)</label>
           <input
             id="price"
             type="number"
             step="0.01"
-            {...register('price')}
+            {...register('price', { valueAsNumber: true })} 
             placeholder="25000"
             className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
           />

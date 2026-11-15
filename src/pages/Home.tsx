@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { FunctionComponent } from "../common/types";
-
+import '../styles/tailwind.css';
 export const Home = (): FunctionComponent => {
     const [t, i18n] = useTranslation();
 
@@ -14,7 +14,6 @@ export const Home = (): FunctionComponent => {
 
     return (
         <div className="bg-blue-300 font-bold w-screen h-screen flex flex-col justify-center items-center gap-4">
-            <p className="text-white text-6xl">{t("home.greeting")}</p>
             
 
             <p className="text-white text-xl font-normal">

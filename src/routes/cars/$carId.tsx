@@ -5,12 +5,13 @@ import { z } from 'zod';
 import { useCar, useUpdateCar } from '../../features/cars/api';
 import { useEffect } from 'react';
 
-// Схема валідації через Zod
 const carSchema = z.object({
-  brand: z.string().min(2, 'Brand name is too short'),
+  brandId: z.coerce.number().min(1, 'Brand ID is required'),
   model: z.string().min(1, 'Model is required'),
-  year: z.number().min(1900, 'Invalid year').max(new Date().getFullYear() + 1, 'Invalid year'),
-  price: z.number().positive('Price must be a positive number'),
+  year: z.coerce.number().min(1900, 'Invalid year').max(new Date().getFullYear() + 1, 'Invalid year'),
+  price: z.coerce.number().positive('Price must be a positive number'),
+  vin: z.string().length(17, 'VIN must be exactly 17 characters'),
+  status: z.enum(['available', 'reserved', 'sold']).optional(),
 });
 
 type CarFormData = z.infer<typeof carSchema>;
@@ -36,10 +37,12 @@ function CarDetailPage() {
   useEffect(() => {
     if (car) {
       reset({
-        brand: car.brand,
+        brandId: (car as any).brandId || (car as any).brand?.id || 6,
         model: car.model,
         year: car.year,
-        price: car.price,
+        price: Number(car.price),
+        vin: car.vin,
+        status: car.status,
       });
     }
   }, [car, reset]);
@@ -56,13 +59,14 @@ function CarDetailPage() {
       <h1 className="text-2xl font-bold mb-4">Edit Car: {car.model}</h1>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label htmlFor="brand" className="block font-medium mb-1">Brand</label>
+          <label htmlFor="brandId" className="block font-medium mb-1">Brand ID (4 - Mercedes, 6 - Toyota)</label>
           <input
-            id="brand"
-            {...register('brand')}
+            id="brandId"
+            type="number"
+            {...register('brandId', { valueAsNumber: true })}
             className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
-          {errors.brand && <p className="text-red-500 text-sm mt-1">{errors.brand.message}</p>}
+          {errors.brandId && <p className="text-red-500 text-sm mt-1">{errors.brandId.message}</p>}
         </div>
 
         <div>
@@ -96,6 +100,16 @@ function CarDetailPage() {
             className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
           {errors.price && <p className="text-red-500 text-sm mt-1">{errors.price.message}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="vin" className="block font-medium mb-1">VIN Code</label>
+          <input
+            id="vin"
+            {...register('vin')}
+            className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+          {errors.vin && <p className="text-red-500 text-sm mt-1">{errors.vin.message}</p>}
         </div>
 
         <button
