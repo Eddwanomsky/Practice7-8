@@ -7,7 +7,6 @@ export const Route = createFileRoute('/cars')({
 
 function CarsLayout() {
   const location = useLocation();
-  // Перевіряємо, чи ми саме на головній сторінці списку
   const isIndex = location.pathname === '/cars' || location.pathname === '/cars/';
 
   const { data: cars, isLoading, isError, error } = useCars();
@@ -31,7 +30,7 @@ function CarsLayout() {
         </Link>
       </div>
 
-      {/* Якщо це головна сторінка — показуємо таблицю, інакше спрацьовує Outlet для дочерніх роутів (/cars/new тощо) */}
+
       {isIndex ? (
         <>
           {isLoading && <div className="p-4">Loading cars...</div>}

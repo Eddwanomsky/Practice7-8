@@ -19,7 +19,7 @@ export default function CreateCarPage() {
       ...data,
       year: Number(data.year),
       price: Number(data.price),
-      brandId: Number(data.brandId), // ID бренда для бэкенда
+      brandId: Number(data.brandId),
     });
   };
 

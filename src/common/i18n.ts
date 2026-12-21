@@ -18,7 +18,7 @@ const i18nOptions: InitOptions<HttpBackendOptions> = {
 	debug: !isProduction,
 	fallbackLng: "en",
 	interpolation: {
-		escapeValue: false, // not needed for react as it escapes by default
+		escapeValue: false, 
 	},
 	backend: {
 		loadPath: isProduction

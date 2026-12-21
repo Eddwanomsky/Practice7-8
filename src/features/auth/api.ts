@@ -26,11 +26,10 @@ export const useLogin = () => {
       return response.data;
     },
     onSuccess: (data) => {
-      // Зберігаємо токен (підлаштуйте під назву поля у вашому پاسخі бекенда: access_token або token)
       const token = data.access_token || data.token;
       if (token) {
         setToken(token);
-        navigate('/cars'); // Перенаправлення на головну сторінку після успішного входу
+        navigate('/cars'); 
       }
     },
   });

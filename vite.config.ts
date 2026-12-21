@@ -6,7 +6,7 @@ import copy from "rollup-plugin-copy";
 import { defineConfig } from "vitest/config";
 import tailwindcss from "@tailwindcss/vite";
 
-// https://vitejs.dev/config/
+
 export default defineConfig({
     plugins: [
         react(),
@@ -24,7 +24,7 @@ export default defineConfig({
     server: {
         host: true,
         strictPort: true,
-        // Додали прокси для зв'язку з бекендом на порті 4000
+
         proxy: {
             '/api': {
                 target: 'http://localhost:4000',

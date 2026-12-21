@@ -59,7 +59,7 @@ function CarDetailPage() {
       <h1 className="text-2xl font-bold mb-4">Edit Car: {car.model}</h1>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label htmlFor="brandId" className="block font-medium mb-1">Brand ID (4 - Mercedes, 6 - Toyota)</label>
+          <label htmlFor="brandId" className="block font-medium mb-1">Brand ID</label>
           <input
             id="brandId"
             type="number"

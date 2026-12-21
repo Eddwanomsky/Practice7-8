@@ -32,5 +32,5 @@ export interface Car {
   price: number | string;
   vin: string;
   status?: 'available' | 'reserved' | 'sold';
-  brand?: string; // <--- строка, а не объект Brand
+  brand?: string; 
 }

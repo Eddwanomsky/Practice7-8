@@ -29,12 +29,13 @@ const {
 
   const onSubmit = (data: any) => {
     console.log("Дані з форми перед відправкою:", data); 
+    
     createCarMutation.mutate(data, {
       onSuccess: () => {
         console.log("Машина успішно створена!");
       },
       onError: (error) => {
-        console.error("Помилка при створенні:", error); //
+        console.error("Помилка при створенні:", error); 
       }
     });
   };
@@ -45,7 +46,7 @@ const {
       
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
        <div>
-  <label htmlFor="brandId" className="block font-medium mb-1">Brand ID (4 - Mercedes, 6 - Toyota)</label>
+  <label htmlFor="brandId" className="block font-medium mb-1">Brand ID</label>
   <input
     id="brandId"
     type="number"

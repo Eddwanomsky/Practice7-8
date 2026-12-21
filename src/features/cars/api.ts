@@ -40,7 +40,7 @@ const deleteCar = async (id: string) => {
   await apiClient.delete(`/api/cars/${id}`);
 };
 
-// Хуки
+
 export const useCars = () => useQuery<Car[]>({ queryKey: ['cars'], queryFn: getCars });
 
 export const useCar = (id: string) => useQuery<Car>({ queryKey: ['cars', id], queryFn: () => getCarById(id) });
