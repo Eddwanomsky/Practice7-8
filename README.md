@@ -16,14 +16,92 @@
 3. Запустити фронтенд:  pnpm run dev
 4. Відкрити http://localhost:5173/login або перейти за посиланням «Вхід»
 ---
+## Приклади коду
+### 1. Конфігурація Axios та Request-інтерцептор (`src/lib/axios.ts`)
+Централізований клієнт Axios (`baseURL: http://localhost:4000`) із автоматичним додаванням JWT-токена до кожного вихідного запиту:
+
+```
+import axios from 'axios';
+import { useAuthStore } from '../store/authStore';
+
+const apiClient = axios.create({
+  baseURL: 'http://localhost:4000',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+apiClient.interceptors.request.use(
+  (config) => {
+    const token =
+      useAuthStore.getState().token || localStorage.getItem('jwt_token');
+
+    if (token) {
+      config.headers = config.headers ?? {};
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+export default apiClient;
+```
+### 2. Хук для створення сутності (src/features/cars/api.ts)
+Мутація TanStack Query для створення автомобіля через POST /v1/cars:
+
+```
+export function useCreateCar() {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation({
+    mutationFn: (newCar: CreateCarDTO) => 
+      apiClient.post('/api/cars', {
+        brandId: Number(newCar.brandId),
+        model: newCar.model,
+        year: Number(newCar.year),
+        price: Number(newCar.price),
+        vin: newCar.vin,
+        status: newCar.status,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['cars'] });
+      navigate({ to: '/cars' }); 
+    },
+  });
+}
+```
+### 3. Валідація форми за допомогою Zod (src/features/cars/types.ts)
+
+```
+import { z } from 'zod';
+
+export const carFormSchema = z.object({
+  brandId: z.coerce.number().min(1, 'Brand ID is required'),
+  model: z.string().min(1, 'Model is required'),
+  year: z.coerce.number().min(1900, 'Invalid year').max(2100, 'Invalid year'),
+  price: z.coerce.number().min(0, 'Price must be positive'),
+  vin: z.string().length(17, 'VIN must be exactly 17 characters'),
+  status: z.enum(['available', 'reserved', 'sold']).optional(),
+});
+
+export type CarFormValues = z.infer<typeof carFormSchema>;
+```
+---
 ## Скрішоти
-![Вхід у систему](./screenshots/login.png) - форма /login та отримання токена
+![Вхід у систему](./screenshots/login.png) 
+- форма /login та отримання токена
 
-![Каталог авто](./screenshots/cars-list.png) - сторінка /cars
+![Каталог авто](./screenshots/cars-list.png) 
+- сторінка /cars
 
-![Заголовок авторизації](./screenshots/network-auth-header.png) - повідомлення про створення токену
+![Заголовок авторизації](./screenshots/network-auth-header.png) 
+- повідомлення про створення токену
 
-![Форма автомобіля](./screenshots/car-form.png) — сторінка створення авто
+![Форма автомобіля](./screenshots/car-form.png) 
+- сторінка створення авто
 
 ---
 ### Коментарі
