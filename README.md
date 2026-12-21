@@ -5,8 +5,6 @@
 ---
 
 ## Опис реалізованого функціоналу
-
-## Що реалізовано
 - Навігація на `/cars` та `/login`
 - Сторінка входу та збереженням JWT-токена (`jwt_token` у localStorage).
 - Робота з каталогом автомобілів і формами створення/редагування (`src/routes/cars.tsx`, `src/routes/cars.new.tsx`, `src/routes/cars/$carId.tsx`, `src/features/cars/*`).
@@ -19,6 +17,13 @@
 4. Відкрити http://localhost:5173/login або перейти за посиланням «Вхід»
 ---
 ## Скрішоти
+![Вхід у систему](./screenshots/login.png) - форма /login та отримання токена
+
+![Каталог авто](./screenshots/cars-list.png) - сторінка /cars
+
+![Заголовок авторизації](./screenshots/network-auth-header.png) - повідомлення про створення токену
+
+![Форма автомобіля](./screenshots/car-form.png) — сторінка створення авто
 
 ---
 ### Коментарі
